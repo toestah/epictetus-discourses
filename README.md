@@ -22,7 +22,7 @@ https://classics.mit.edu/Epictetus/discourses.html
 
 ## Usage
 
-Download `index.html` and `Epictetus_Discourses.css`, keep them in the same folder, and open `index.html` in any modern browser. No server or internet connection required (fonts load from Google Fonts on first open).
+Download `index.html` and `styles.css`, keep them in the same folder, and open `index.html` in any modern browser. No server or internet connection required (fonts load from Google Fonts on first open).
 
 ## About the text
 
