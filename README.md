@@ -27,3 +27,7 @@ Download `Epictetus_Discourses.html` and `Epictetus_Discourses.css`, keep them i
 ## About the text
 
 Epictetus (c. 50–135 AD) was a Greek Stoic philosopher who was born a slave and later freed. He taught that external circumstances are beyond our control, and that the only true freedom lies in mastering our own judgements and responses. *The Discourses* were recorded by his student Arrian and represent the most extensive surviving record of his teaching.
+
+---
+
+*Free to use, share, and adapt. No rights reserved.*
