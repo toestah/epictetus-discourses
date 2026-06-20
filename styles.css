@@ -61,6 +61,7 @@ body {
   left: 0;
   width: var(--sidebar-w);
   height: 100vh;
+  height: 100dvh;
   background: var(--sidebar-bg);
   color: var(--sidebar-text);
   display: flex;
@@ -539,6 +540,30 @@ body {
 }
 
 .footer-note { margin-top: 0.4rem; font-style: italic; }
+
+/* ══════════════════════════════════════════
+   SIDEBAR BACKDROP (mobile only)
+══════════════════════════════════════════ */
+
+.sidebar-backdrop {
+  position: fixed;
+  inset: 0;
+  background: rgba(20, 14, 10, 0.45);
+  z-index: 90;
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity var(--transition);
+}
+
+.sidebar-backdrop.visible {
+  opacity: 1;
+  pointer-events: auto;
+}
+
+/* Backdrop is never shown above the mobile breakpoint */
+@media (min-width: 681px) {
+  .sidebar-backdrop { display: none; }
+}
 
 /* ══════════════════════════════════════════
    PROGRESS BAR

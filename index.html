@@ -621,6 +621,8 @@
     <span></span><span></span><span></span>
   </button>
 
+  <div class="sidebar-backdrop" id="sidebarBackdrop" aria-hidden="true"></div>
+
   <main class="main-content" id="mainContent">
     <header class="page-header">
       <div class="header-ornament">&#11835;&#11835;&#11835;</div>
@@ -2389,16 +2391,40 @@
     const sidebar = document.getElementById('sidebar');
     const main = document.getElementById('mainContent');
     const toggleBtn = document.getElementById('sidebarToggle');
-    let sidebarOpen = true;
+    const backdrop = document.getElementById('sidebarBackdrop');
+    const mobileQuery = window.matchMedia('(max-width: 680px)');
 
-    toggleBtn.addEventListener('click', () => {
-      sidebarOpen = !sidebarOpen;
+    // Default: open on desktop, collapsed on mobile so the text is readable.
+    let sidebarOpen = !mobileQuery.matches;
+
+    function applySidebarState() {
       sidebar.classList.toggle('hidden', !sidebarOpen);
       main.classList.toggle('full-width', !sidebarOpen);
       toggleBtn.setAttribute('aria-expanded', sidebarOpen);
       toggleBtn.classList.toggle('open', sidebarOpen);
+      backdrop.classList.toggle('visible', sidebarOpen && mobileQuery.matches);
+    }
+    applySidebarState();
+
+    function setSidebar(open) {
+      sidebarOpen = open;
+      applySidebarState();
+    }
+
+    toggleBtn.addEventListener('click', () => setSidebar(!sidebarOpen));
+
+    // Tapping the dimmed backdrop closes the menu (mobile).
+    backdrop.addEventListener('click', () => setSidebar(false));
+
+    // On mobile, picking a chapter closes the menu so the reader sees the text.
+    tocLinks.forEach(link => {
+      link.addEventListener('click', () => {
+        if (mobileQuery.matches) setSidebar(false);
+      });
     });
-    toggleBtn.classList.add('open');
+
+    // Reset the default state when crossing the mobile breakpoint (e.g. rotate).
+    mobileQuery.addEventListener('change', e => setSidebar(!e.matches));
 
     // Reading progress bar
     const progressBar = document.getElementById('progressBar');
